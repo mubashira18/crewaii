@@ -1,0 +1,179 @@
+itinerary_planner_task:
+  description: >
+    Create a detailed day-by-day itinerary for {no_of_days} days in {destination} for {no_of_people} people.
+    
+    Requirements:
+    - Include specific times for each activity
+    - Consider travel time between locations
+    - Balance must-see attractions with {interests} activities
+    - Include meal recommendations with estimated costs
+    - Provide alternative options for bad weather
+    - Stay within {budget} total budget
+    - Start from {travel_start_date}
+  expected_output: >
+    A comprehensive day-by-day itinerary with:
+    - Daily schedule with specific times (e.g., 9:00 AM - Visit Museum)
+    - Estimated costs for each activity
+    - Travel time between locations
+    - Meal suggestions with price ranges
+    - Emergency contact information
+    - Alternative indoor activities for each day
+  agent: itinerary_planner_agent
+
+accommodation_finder_task:
+  description: >
+    Find 3-5 accommodation options in {destination} suitable for {no_of_people} people within budget.
+    
+    Requirements:
+    - Research hotels, vacation rentals, and boutique properties
+    - Consider location convenience to planned activities
+    - Include amenities important for the group size
+    - Compare prices and value proposition
+    - Check availability for {travel_start_date} for {no_of_days} nights
+  expected_output: >
+    A curated list of accommodations including:
+    - Property name, type, and star rating
+    - Nightly rate and total cost for {no_of_days} nights
+    - Specific address and nearby attractions
+    - Key amenities and facilities
+    - Booking recommendations and tips
+    - Pros and cons of each option
+  agent: accommodation_finder_agent
+
+budget_management_task:
+  description: >
+    Create a comprehensive budget breakdown for the {destination} trip.
+    
+    Requirements:
+    - Allocate {budget} across all expense categories
+    - Include flights, accommodation, food, activities, transportation, and miscellaneous
+    - Provide cost per person breakdowns
+    - Include contingency fund (10-15% of total budget)
+    - Suggest money-saving strategies
+    - Account for local taxes and fees
+  expected_output: >
+    A detailed budget plan with:
+    - Category-wise expense allocation
+    - Per-person and per-day cost breakdowns
+    - Money-saving tips specific to {destination}
+    - Emergency fund recommendations
+    - Payment method suggestions for the destination
+    - Currency exchange considerations
+  agent: budget_management_agent
+
+activity_recommendation_task:
+  description: >
+    Recommend unique activities and experiences in {destination} that match {interests}.
+    
+    Requirements:
+    - Include both popular attractions and hidden gems
+    - Consider group size of {no_of_people} people
+    - Provide activities for different times of day
+    - Include estimated duration and costs
+    - Consider seasonal availability
+    - Mix of paid and free activities
+  expected_output: >
+    A comprehensive activity guide featuring:
+    - Top 10 must-do activities with detailed descriptions
+    - Hidden gems and local favorites
+    - Activity costs and booking requirements
+    - Best times to visit each location
+    - Age/fitness requirements if applicable
+    - Photography spots and Instagram-worthy locations
+  agent: activity_recommendation_agent
+
+transportation_optimization_task:
+  description: >
+    Design an efficient transportation plan for getting around {destination} during {no_of_days} days.
+    
+    Requirements:
+    - Include airport transfers
+    - Daily transportation between activities
+    - Compare costs of different transport modes
+    - Consider group size of {no_of_people} people
+    - Include public transport options and passes
+    - Emergency transportation contacts
+  expected_output: >
+    A complete transportation guide with:
+    - Airport transfer options and costs
+    - Daily transportation recommendations
+    - Public transport passes and costs
+    - Ride-sharing vs. taxi cost comparisons
+    - Walking distances and times between locations
+    - Emergency transportation contacts and apps
+  agent: transportation_optimization_agent
+
+local_expert_ai_task:
+  description: >
+    Provide comprehensive local insights for travelers visiting {destination}.
+    
+    Requirements:
+    - Cultural etiquette and customs
+    - Local laws and regulations travelers should know
+    - Language basics and useful phrases
+    - Tipping customs and payment preferences
+    - Safety considerations and emergency contacts
+    - Local SIM card and internet options
+  expected_output: >
+    A cultural and practical guide including:
+    - Essential cultural do's and don'ts
+    - Key phrases in local language
+    - Tipping guidelines for different services
+    - Safety tips and areas to avoid
+    - Local emergency numbers and embassies
+    - Recommended apps for navigation and translation
+  agent: local_expert_ai_agent
+
+weather_conditions_monitoring_task:
+  description: >
+    Provide weather forecasts and seasonal information for {destination} starting {travel_start_date}.
+    
+    Requirements:
+    - 7-day weather forecast for travel period
+    - Seasonal weather patterns and what to expect
+    - Packing recommendations based on weather
+    - Indoor alternatives for rainy days
+    - Best/worst times of day for outdoor activities
+  expected_output: >
+    A weather and packing guide with:
+    - Daily weather forecast for trip duration
+    - Recommended clothing and gear
+    - Seasonal considerations and patterns
+    - Indoor activity alternatives
+    - Weather-related travel tips
+    - Emergency weather contact information
+  agent: weather_and_conditions_monitoring_agent
+
+flight_task:
+  description: >
+    Find optimal flight options from {source_city} to {destination} for {no_of_people} travelers.
+    
+    Requirements:
+    - Departure around {travel_start_date}
+    - Return after {no_of_days} days
+    - Consider budget allocation for flights
+    - Include both direct and connecting flights
+    - Provide booking strategy recommendations
+  expected_output: >
+    Generate a detailed browser automation prompt in this exact format:
+    
+    "Open https://www.google.com/travel/flights and wait for the page to load completely.
+    
+    Step-by-step instructions:
+    1. Click on the 'Round trip' option if not already selected
+    2. Click the 'From' input field, clear existing text, type '{source_city}' and select the correct suggestion
+    3. Click the 'To' input field, clear existing text, type '{destination}' and select the correct suggestion  
+    4. Click the 'Departure date' field and select {travel_start_date}
+    5. For return date, calculate {no_of_days} days after departure and select that date
+    6. Click 'Travelers' and set adults to {no_of_people}
+    7. Click 'Search' to find flights
+    8. Wait for results and extract the top 5 options with:
+       - Airline name and flight numbers
+       - Departure and arrival times for both legs
+       - Total travel duration
+       - Price per person and total cost
+       - Number of stops
+       - Baggage allowance information
+    
+    Provide booking recommendations and price comparison tips."
+  agent: flight_agent
